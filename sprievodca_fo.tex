@@ -67,10 +67,8 @@
 
 
 
-\title{{\fontsize{30}{30}\selectfont\textbf{\textsc{Sprievodca Fyzikálnou olympiádou}}}}
-\date{}
-
-\author{Vladimír Slanina \and Tomáš Kubrický \and Samuel Šandor}
+% Pri kompilácii vydania preberá kompilačný skript verziu z Git tagu.
+\providecommand{\verzia}{Pracovná verzia}
 
 
 
@@ -83,10 +81,27 @@
 \begin{document}
 
 
-% \begin{titlepage}
-
-\maketitle
+% Titulná strana
 \thispagestyle{empty}
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1}\selectfont
+
+\begin{center}
+\vspace*{47mm}
+{\fontsize{25}{31}\selectfont\scshape Sprievodca\par}
+\vspace{4mm}
+{\fontsize{33}{39}\selectfont\bfseries Fyzikálnou olympiádou\par}
+\vspace{11mm}
+\rule{28mm}{0.5pt}\par
+\vspace{10mm}
+{\large Vladimír Slanina\enspace\textbullet\enspace Tomáš Kubrický\enspace\textbullet\enspace Samuel Šandor\par}
+\vfill
+{\small\verzia\par}
+\vspace*{13mm}
+\end{center}
+\endgroup
 
 \clearpage
 
