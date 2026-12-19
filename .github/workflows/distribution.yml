@@ -65,6 +65,13 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Checkout tagu vydania
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
+          fetch-tags: true
+          persist-credentials: false
+
       - name: Stiahnutie skompilovaného PDF
         uses: actions/download-artifact@v8
         with:
@@ -92,8 +99,8 @@ jobs:
             exit 1
           fi
 
+          # --notes-from-tag potrebuje lokálny tag a nie je kompatibilné s --repo.
           gh release create "$TAG" build/sprievodca_fo.pdf \
-            --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
             --title "Sprievodca FO $TAG" \
             --notes-from-tag
