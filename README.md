@@ -12,6 +12,10 @@ Kliknutím na odkaz sa PDF stiahne priamo. Prehľad vydaní a zmien nájdete v s
 
 Dokument obsahuje veľmi veľa odkazov, ktoré sú zvýraznené v obdĺžnikoch. Odporúčame preto, aby ste si skontrolovali, či vám ich zobrazuje správne (napr. internetové prehliadače ich nezvyknú zobrazovať, naopak Adobe Acrobat funguje).
 
+Ukážka správneho zobrazenia odkazov:
+
+![Ukážka PDF s farebnými obdĺžnikmi okolo odkazov](ukazka_zobrazenia.png)
+
 ## Ako viete pomôcť vylepšiť tohto Sprievodcu?
 
 Veľmi uvítame ľubovoľnú iniciatívu zlepšiť alebo aktualizovať tohto Sprievodcu Fyzikálnou olympiádou. Je napísaný v LaTeXu v prostredí [Overleaf](https://www.overleaf.com/) a sprístupnený cez GitHub, teda sa ponúka niekoľko možností ako pomôcť:

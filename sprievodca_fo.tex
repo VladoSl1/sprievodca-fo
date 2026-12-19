@@ -16,6 +16,7 @@
 \renewcommand{\labelenumii}{\arabic{enumi}.\arabic{enumii}}
 
 \newcommand{\uloha}{\uwave}
+\newcommand{\odkaz}[2]{\hyperref[#1]{#2~(\ref*{#1})}}
 
 \makeatletter
 \newcommand{\refsec}[1]{%
@@ -66,10 +67,8 @@
 
 
 
-\title{{\fontsize{30}{30}\selectfont\textbf{\textsc{Sprievodca Fyzikálnou olympiádou}}}}
-\date{}
-
-\author{Vladimír Slanina \and Tomáš Kubrický \and Samuel Šandor}
+% Pri kompilácii vydania preberá kompilačný skript verziu z Git tagu.
+\providecommand{\verzia}{Pracovná verzia}
 
 
 
@@ -82,10 +81,27 @@
 \begin{document}
 
 
-% \begin{titlepage}
-
-\maketitle
+% Titulná strana
 \thispagestyle{empty}
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1}\selectfont
+
+\begin{center}
+\vspace*{47mm}
+{\fontsize{25}{31}\selectfont\scshape Sprievodca\par}
+\vspace{4mm}
+{\fontsize{33}{39}\selectfont\bfseries Fyzikálnou olympiádou\par}
+\vspace{11mm}
+\rule{28mm}{0.5pt}\par
+\vspace{10mm}
+{\large Vladimír Slanina\enspace\textbullet\enspace Tomáš Kubrický\enspace\textbullet\enspace Samuel Šandor\par}
+\vfill
+{\small\verzia\par}
+\vspace*{13mm}
+\end{center}
+\endgroup
 
 \clearpage
 
@@ -233,7 +249,7 @@ Rovnaký prístup odporúčame aj pri príprave na olympiádu. Ideálne je gro p
 
 Jedna vec je mať dobre naštudovanú teóriu, druhá vec je vedieť ju používať. Veľmi pomáha mať prepočítané obrovské množstvo príkladov (stredoškolské učebnicové príklady sa nepočítajú, keďže majú výrazne nižšiu úroveň ako FO). Skvelým spôsobom, ako byť počas školského roka motivovaný priebežne riešiť fyzikálne úlohy a držať sa tým vo forme pred prichádzajúcim kolom olympiády, sú korešpondenčné semináre \ref{komunita}.
 
-\subsection{Súťažný deň}
+\subsection{Súťažný deň}\label{sutazny-den}
 
 Súťažné podmienky sú výrazne iné od tých domácich, v ktorých sa pripravujete. Doma máte svoje pohodlie, môžete sa ísť kedykoľvek poprechádzať alebo  oddýchnuť si. Na súťaži pod časovým tlakom takéto privilégiá nemáte. Je preto dôležité špeciálne venovať pozornosť tomu, čo vám najviac pomáha na súťaži.
 
@@ -249,7 +265,7 @@ Súťažné podmienky sú výrazne iné od tých domácich, v ktorých sa pripra
 
     Spisovať \textit{čistopis} riešenia odporúčame, až keď ste si istí riešením úlohy, vrátane numerických výsledkov. Spravidla sa nám osvedčilo nespisovať ho hneď po vyriešení danej úlohy ale skôr sa k nemu vrátiť neskôr s miernym odstupom. Na konci (asi poslednú polhodinu) je dobrý nápad spísať niečo ku každej úlohe, ktorej ste venovali nejaký čas, minimálne nakresliť základný obrázok a popísať ho všeobecnými vzťahmi a spomenúť relevantné zákony, princípy a nápady, ktoré ste počas riešenia dostali. Niekedy viete takto \uv{naškrabať} aj 2-3 body, ktoré môžu mať veľkú cenu.
     
-    Špecifickejšie odporúčania k stratégii riešenia a time managementu na medzinárodných olympiádach nájdete v kapitole \ref{diamant}.
+    Špecifickejšie odporúčania k stratégii riešenia a time managementu na medzinárodných olympiádach nájdete v častiach \odkaz{diamant-eupho}{EuPhO} a \odkaz{diamant-ipho}{IPhO}.
 
     \item Mnohým ľuďom pomáha pri riešení Coca Cola. Treba ale piť s mierou. Obsahuje to veľa cukru a kofeínu, teda máte nejaký nárast vo výkone, avšak po nejakej chvíli prichádza nanešťastie aj útlm (pokles vo výkone). Takisto sa po tom chodí často na záchod (čo nemusí byť nutne zlé, trošku sa prejdete a naberiete nové myšlienky, ale ak to je príliš časté, tak sa nebudete vedieť sústrediť). 
 
@@ -344,7 +360,7 @@ Všetko vo fyzike je založené na integrálnom a diferenciálnom počte, sumár
 Rozhodli sme sa preto rozdeliť kalkulus do viacerých úrovní, aby sa s ním riešiteľ zoznámil už čo najskôr, a čím skôr si vybudoval robustné konceptuálne chápanie a intuíciu. Sme presvedčení, že vám to výrazne uľahčí štúdium fyziky a otvorí nové možnosti myslenia. Keď sa do štúdia kalkulu pustíte pomocou kvalitných zdrojov, tak sami zistíte, že v skutočnosti nejde o nič komplikované. Existujú predsudky o tom, že derivácie a integrály sú ťažké, ale na úrovni FO nie je ani zďaleka potrebné vedieť úplne do veľkej hĺbky. \textbf{V každom prípade chceme zdôrazniť, že kalkulus priamo na Fyzikálnej olympiáde využijete až v kategórii A alebo B (skôr sa nevyskytne), preto ho nie je nevyhnutné vedieť skôr. Ide len o odporúčanie, aby ste mali čo najľahší prechod do týchto vyšších kategórií.} Kalkulus sa takisto hojne využíva napr. na súťažiach spomenutých v sekcii Komunita \ref{komunita}.
 
 
-\subsection{Čo ak príde neúspech?}
+\subsection{Čo ak príde neúspech?}\label{neuspech}
 Všetci z nás zažili v našich olympiádnych \uv{kariérach} situácie, ktoré nevyšli podľa predstáv -- jednoducho prídete na olympiádu a cítite, že vám to akosi nejde, trápite sa dlho nad nejakou úlohou a stále vám to nevychádza. Niekedy sa stane aj to, že nie ste so svojimi odovzdanými riešeniami spokojní, no sklamanie príde aj vo chvíli, keď v niektorých úlohách vo výsledkovej listine nedostanete toľko bodov, ako by ste si želali.
 
 Ako sa s takýmito situáciami vyrovnať? V prvom rade si treba uvedomiť, že olympiáda neurčuje vašu hodnotu ani to, ako dobre viete fyziku. Čo váš bodový zisk a postavenie vo výsledkovej listine odráža, je, ako ste sa za 4 hodiny popasovali s konkrétnymi fyzikálnymi úlohami, ktoré pred vás niekto \uv{hodil}. Častokrát sa stáva, že napríklad prídete domov a po chvíli si uvedomíte, ako ste mali danú úlohu riešiť; alebo dostanete jeden nápad od kamaráta a hneď vám celá úloha príde triviálna; alebo zistíte, že ak by ste úlohy riešili v čase 15:00-19:00 namiesto 8:00-12:00, dosiahli by ste úplne iný výsledok a umiestnenie. Týmto sa snažíme povedať, že na bodový zisk a umiestnenie v súťaži vplýva veľké množstvo faktorov, ktoré my ako súťažiaci dokážeme ovplyvniť len do istej miery. Aj keď sa vám to môže niekedy tak zdať, nikto vás nikdy nebude súdiť za vaše umiestnenie vo \uv{výsledkovke}. Verte nám, že všetci olympionici majú nejakú výsledkovku, na ktorú sa pozerajú neradi :D. Napríklad pri prijímaní na vysoké školy stačí spravidla dosiahnuť hranicu úspešného riešiteľa (aspoň raz za celú strednú školu) a nikoho nezaujíma vaše umiestnenie.
@@ -458,17 +474,17 @@ Ako zdroj odporúčame pozrieť si stránky \href{http://fyzikalniolympiada.cz/s
 
 V kategórii C Fyzikálnej olympiády sa už stretnete s viacerými rôznymi oblasťami fyziky, avšak potrebná hĺbka znalostí, minimálne z termodynamiky a elektromagnetizmu, je stále pomerne malá. Prekvapiť však môžu nejaké ťažšie úlohy z mechaniky, keďže sa v tejto kategórii počíta s budovaním na základoch, ktoré ste si mali vybudovať už v kategórii D.
 
-V prípade záujmu sa tiež okolo tohto bodu odporúča zvážiť aj riešenie kategórie A. Hoci obtiažnosť úloh v tejto kategórii sa spočiatku môže zdať ako veľký skok oproti kategóriám C a D, privykanie si na typ úloh v danej kategórii už takto skoro prináša so sebou viaceré výhody do budúcna (žiaden autor tohto textu určite neľutuje riešenie kategórie A už spolu s C). Prípadný neúspech na krajskom kole v kategórii A pritom určite nebude žiadna hanba, ale naopak môže vám to priniesť prvé skúsenosti s o niečo náročnejšími úlohami a tiež poučenia do ďalších ročníkov riešenia tejto kategórie.
+V prípade záujmu sa tiež okolo tohto bodu odporúča zvážiť aj riešenie kategórie A. Hoci obtiažnosť úloh v tejto kategórii sa spočiatku môže zdať ako veľký skok oproti kategóriám C a D, privykanie si na typ úloh v danej kategórii už takto skoro prináša so sebou viaceré výhody do budúcna (žiaden autor tohto textu určite neľutuje riešenie kategórie A už spolu s C). Prípadný neúspech na krajskom kole v kategórii A pritom určite nebude žiadna hanba, ale naopak môže vám to priniesť prvé skúsenosti s o niečo náročnejšími úlohami a tiež poučenia do ďalších ročníkov riešenia tejto kategórie. Podrobnejšie odporúčania k príprave na krajské kolo kategórie A nájdete v úrovni \odkaz{zlato}{Zlato}, avšak neodporúčame si to študovať detailne bez dôkladného oboznámenia sa so striebornou úrovňou.
 
 Na tejto úrovni je dôležité pochopiť ako efektívne pristupovať k príprave. Ide o učenie sa viac do šírky, ako do hĺbky, nakoľko potrebujete z viacerých oblastí fyziky len tie úplne základné znalosti a nepotrebujete im rozumieť na vysokoškolskej úrovni. Najdôležitejšie je zoznámiť sa so základnými pojmami a zákonmi, zistiť s akými veličinami sa v tejto oblasti pracuje a aké sú klasické typy úloh, ktoré sa zvyknú vyskytnúť na súťažiach. Určite nie je potrebné hneď vedieť riešiť komplikované úlohy. Také niečo príde časom, keď si na danú tému fyziky viac zvyknete.
 
-Ideálne je, ak sú v materiáli, z ktorého sa učíte, rovno uvedené nejaké príklady ku každej kapitole. Je totiž dôležité overiť si, či naučené veci viete potom reálne použiť aj v príkladoch. Ak nie sú priamo príklady v danej učebnici/materiály, tak sa oplatí pozrieť si po doštudovaní väčšieho celku \uv{šamaniny}, a v nich skúsiť spočítať príklady určené pre vašu úroveň (napríklad FO C).
+Ideálne je, ak sú v materiáli, z ktorého sa učíte, rovno uvedené nejaké príklady ku každej kapitole. Je totiž dôležité overiť si, či naučené veci viete potom reálne použiť aj v príkladoch. Ak nie sú priamo príklady v danej učebnici/materiály, tak sa oplatí pozrieť si po doštudovaní väčšieho celku \href{https://drive.google.com/drive/folders/1UyP5pYwwLiy_TQfih_pnccQtV-jDe8j1?usp=sharing}{\uv{šamaniny}}, a v nich skúsiť spočítať príklady určené pre vašu úroveň (napríklad FO C).
 
 
 
 \subsection{Sylabus}
 
-\subsubsection{Kalkulus}
+\subsubsection{Kalkulus}\label{striebro-kalkulus}
 
 \begin{itemize}
     \item konceptuálne chápať, že čo je derivácia a integrál (vedieť, prečo je integrál \uv{antideriváciou})
@@ -561,7 +577,7 @@ Odporúčame si pozrieť youtube videá z \href{https://www.youtube.com/@astrokr
 
 
 \clearpage
-\section{Zlato}\markright{Zlato}
+\section{Zlato}\markright{Zlato} \label{zlato}
 
 \subsection{Tipy pre túto úroveň}
 
@@ -616,7 +632,7 @@ Na záver je dobré vedieť tiež o existencii sústredenia FO, ktoré sa každo
 \end{itemize}
 
 
-\subsubsection{Kalkulus}
+\subsubsection{Kalkulus}\label{zlato-kalkulus}
 
 \begin{itemize}
     \item integrál -- jednoduché substitúcie
@@ -645,7 +661,7 @@ Odporúčaný materiál je \href{http://fyzikalniolympiada.cz/texty/ulohy2.pdf}{
         \begin{itemize}
             \item druhá impulzová veta
             \item hmotné kladky
-            \item \uloha{pohyb valca}\footnote{na krajskom kole by sa mohol teoreticky objaviť aj pohyb valca, no túto tému sme zaradili do platiny, keďže by aj tak išlo o najťažší príklad.}, podmienka pre valivý pohyb
+            \item \uloha{pohyb valca}\footnote{na krajskom kole by sa mohol teoreticky objaviť aj pohyb valca, no náročnejšie varianty tejto úlohy sme zaradili do časti \odkaz{platina-mechanika}{Mechanika} v Platine, keďže by aj tak išlo o najťažší príklad.}, podmienka pre valivý pohyb
         \end{itemize}
 
     \item \uloha{pohyb rakety (Ciolkovského rovnica vrátane odvodenia)}
@@ -752,7 +768,7 @@ Keďže sa táto úroveň týka rovnakej kategórie slovenskej FO ako úroveň z
 
 Celoštátne kolo však so sebou už prináša aj potenciál priamo postúpiť na jednu z medzinárod\-ných olympiád (EuPhO), ak sa umiestnite v prvej pätici súťažiacich. Avšak netreba zúfať, ak sa to nepodarí, keďže umiestnenie v prvej desiatke so sebou zase prináša možnosť postúpiť na IPhO cez výberové sústredenie. Aj keď sa postup na IPhO po nevydarenom celoštátnom kole môže zdať nepravdepodobný, v skutočnosti výberové sústredenie je predovšetkým o konzistentnom riešení rôznorodých úloh po dlhšiu dobu, zatiaľ čo na celoštátnom kole vám často napríklad nemusia práve sadnúť úlohy alebo môžete ľahko pokaziť experiment.
 
-Na celoštátnom kole a obzvlášť aj na výberovom sústredení sa zároveň môžete stretnúť s mnohými ďalšími \uv{typickými} úlohami, než s akými ste sa mohli stretnúť na krajskom kole (tieto úlohy opäť nájdete rozpísané ďalej v sylabe). Často sa tak môže stať, že dostanete úlohu, ktorú viete, že ste sa niekedy pokúšali riešiť, či dokonca, že ste čítali aj jej vzorové riešenie, avšak s odstupom času si nie ste istí, ako ho zreplikovať, či dokonca ako vôbec začať. Preto je hlavne v tejto úrovni dôležité neprepočítavať úlohy zo Zbierky úloh FO len na kvantitu. Je dobré obzvlášť pri tých náročnejších úlohách, na ktoré by ste sami neprišli, si zapamätať minimálne nejaké kľúčové myšlienky postupu a snažiť sa čo najviac zredukovať tú časť vzorového riešenia, ktorej nerozumiete, alebo ktorá vám príde neintuitívna. V ideálnom prípade si tiež môžete vyhradiť niekoľko dní prípravy len na prepočítavanie rôznych typických úloh, ktoré sú si nejakým spôsobom podobné (napr. pohyb valca po naklonenej rovine, pohyb valca po páse, atď.). A to primárne z dôvodu, aby vám ich riešenie prišlo čo najviac intuitívne, a aby ste v prípade, že dostanete v budúcnosti nejakú podobnú úlohu, \uv{automaticky} vedeli, čo s ňou asi robiť. Zároveň je dôležité nenadobudnúť falošný pocit istoty, že keď ste nejakú úlohu už niekedy dávno počítali a prišla vám ľahká, tak že ju budete vedieť vyriešiť aj teraz. Preto je dobré sa po istom čase k takýmto úlohám vrátiť (napr. tesne pred nejakým vyšším kolom FO) a pripomenúť si ich.
+Na celoštátnom kole a obzvlášť aj na výberovom sústredení sa zároveň môžete stretnúť s mnohými ďalšími \uv{typickými} úlohami, než s akými ste sa mohli stretnúť na krajskom kole (tieto úlohy opäť nájdete rozpísané ďalej v sylabe). Často sa tak môže stať, že dostanete úlohu, ktorú viete, že ste sa niekedy pokúšali riešiť, či dokonca, že ste čítali aj jej vzorové riešenie, avšak s odstupom času si nie ste istí, ako ho zreplikovať, či dokonca ako vôbec začať. Preto je hlavne v tejto úrovni dôležité neprepočítavať úlohy zo Zbierky úloh FO len na kvantitu. Je dobré obzvlášť pri tých náročnejších úlohách, na ktoré by ste sami neprišli, si zapamätať minimálne nejaké kľúčové myšlienky postupu a snažiť sa čo najviac zredukovať tú časť vzorového riešenia, ktorej nerozumiete, alebo ktorá vám príde neintuitívna. V ideálnom prípade si tiež môžete vyhradiť niekoľko dní prípravy len na prepočítavanie rôznych typických úloh, ktoré sú si nejakým spôsobom podobné, napríklad \odkaz{platina-mechanika}{pohyb valca po naklonenej rovine alebo po páse}. A to primárne z dôvodu, aby vám ich riešenie prišlo čo najviac intuitívne, a aby ste v prípade, že dostanete v budúcnosti nejakú podobnú úlohu, \uv{automaticky} vedeli, čo s ňou asi robiť. Zároveň je dôležité nenadobudnúť falošný pocit istoty, že keď ste nejakú úlohu už niekedy dávno počítali a prišla vám ľahká, tak že ju budete vedieť vyriešiť aj teraz. Preto je dobré sa po istom čase k takýmto úlohám vrátiť (napr. tesne pred nejakým vyšším kolom FO) a pripomenúť si ich.
 
 Úlohy na výberovom sústredení môžu do veľkej miery závisieť od toho, kto dané výberové sústredenie vedie a kto tieto úlohy vyberal. V prípade Iva Čápa môžete očakávať hlavne staré úlohy z FO, ktoré niekedy obsahujú aj príklady podobné niektorým starším IPhO úlohám. Naopak v prípade Ľubomíra Muchu môžete skôr očakávať úlohy zo starších medzinárodných alebo iných národných olympiád, ale aj rôzne ďalšie pekné úlohy neštandardné pre slovenskú FO. Preto v tejto úrovni treba tiež do istej miery upustiť od prerátavania len slovenskej FO, ale skúsiť si prejsť aj rôzne iné úlohy, aby ste sa potom nezľakli úloh, ktoré sú výrazne odlišné od štýlu úloh na slovenskej FO. Takéto neštandardné úlohy sa často môžu vyskytnú aj ďalej na medzinárodných olympiádach.
 
@@ -785,7 +801,7 @@ Na celoštátnom kole a obzvlášť aj na výberovom sústredení sa zároveň m
 
 \subsection{Sylabus}
 
-\subsubsection{Kalkulus}
+\subsubsection{Kalkulus}\label{platina-kalkulus}
 
 \begin{itemize}
     \item riešenie sústavy diferenciálnych rovníc pre pohyb v (elektro)magnetickom poli
@@ -814,11 +830,11 @@ Netreba však zabúdať na to, že na súťaži v skutočnosti nebudete mať ani
     \item parciálne tlaky
 \end{itemize}
 
-\subsubsection{Mechanika}
+\subsubsection{Mechanika}\label{platina-mechanika}
 \begin{itemize}
-    \item vzťažné sústavy -- odporúčame už začat študovať Kaldovu kinematiku z \ref{diamant-zdroje} 
+    \item vzťažné sústavy -- odporúčame už začať študovať \href{https://www.ioc.ee/~kalda/ipho/kin_ENG.pdf}{Kaldovu kinematiku}
     \item \uloha{pohyb valca po páse alebo po naklonenej rovine (rozlíšenie prípadov, kedy valec prešmy\-kuje, a kedy sa pohybuje valivým pohybom)}
-    \item \uloha{ochranná parabola} -- napr. v Kaldovej kinematike.
+    \item \uloha{ochranná parabola} -- napr. v \href{https://www.ioc.ee/~kalda/ipho/kin_ENG.pdf}{Kaldovej kinematike}.
     \item \uloha{capstan equation}
     \item \uloha{reťazovka} -- tvar lana visiaceho medzi dvomi stĺpmi.
 \end{itemize}
@@ -878,18 +894,18 @@ Ak vám nejaká úloha nevychádza, tak neškrtajte rovnice! Pri moderáciách s
 
 Posledné odporúčanie nesúvisí priamo so súťažením. Na medzinárodných olympiádach vám zoberú všetku elektroniku, ktorá \textbf{dokáže prijímať akýmkoľvek spôsobom informácie}, napr. mobily, elektronické čítačky, bluetooth slúchadlá alebo hodinky, ktoré sa dokážu pripojiť k mobilu (fotoaparát, ktorý dokáže posielať fotky cez bluetooth je v povolený). Odporúčame preto, aby ste s tým počítali, a doniesli si jednoduchý budík alebo analógové hodinky na priebežné sledovanie času počas súťaže, prípadne tiež fotoaparát, ak si chcete počas pobytu v inej krajine tiež fotiť miesta, ktoré navštívite.
 
-\subsubsection{EuPhO}
+\subsubsection{EuPhO}\label{diamant-eupho}
 Začnime tou olympiádou, na ktorú sa oveľa horšie pripravuje, a to EuPhO. Úlohy na tejto olympiáde bývajú totiž dosť neštandardné a ich zadania sú veľmi krátke, teda riešiteľ nedostane veľa nápovied k tomu, ako pri riešení postupovať. Jedným z dôvodov tejto obtiažnosti alebo neštandardnosti je to, že autorský tím sa dosť koncentruje okolo Jaana Kaldu, prezidenta EuPhO, teda úlohy majú taký svoj špecifický štýl. Toto platí aj pre experimentálne úlohy, kde je často potrebné navrhnúť veľkú časť postupu merania samostatne, preto musíte mať skutočne veľa skúseností s navrhovaním experimentov, zostavovaním aparatúr a meraním rôznych veličín. Riešenie úloh na EuPhO môže niekedy zahŕňať aj rôzne triky, s ktorými ste sa vôbec nemuseli stretnúť. Celkovo teda pre úspešné riešenie úloh na EuPhO musíte vážne do hĺbky rozumieť fyzike a mať s ňou obrovské skúsenosti. Čo sa ale týka oblastí fyziky, z ktorých EuPhO úlohy pochádzajú, prakticky vždy je jedna z úloh z mechaniky a často jedna z úloh aj z elektromagnetizmu, preto sa môže oplatiť zamerať sa pred EuPhO na neštandardné príklady z týchto oblastí.
 
 Výhodou EuPhO je na druhej strane to, že aspoň v teoretických úlohách sa obtiažnosť postupne stupňuje\footnote{podľa \href{https://eupho.ee/rules/}{pravidiel EuPhO} \uv{\textsl{During the theoretical round (5 hours), there are three problems, one of which is very difficult, one is moderately difficult, and one is relatively less demanding}}} a tieto úlohy tak zvyknú byť aj zoradené od najľahšej po najťažšiu. Preto by sme vo väčšine prípadov odporučili nestrácať veľa času zbytočne úlohou T3, ktorá by podľa zoradenia mala byť najťažšia, ale vyriešiť z nej len nejakú prvú podúlohu alebo napísať nejaké myšlienky a zaoberať sa ďalej skôr prvými dvoma teoretickými úlohami, kde je oveľa väčšia šanca nejak s nimi pohnúť. Experimentálna časť pozostáva z jednej alebo dvoch rôznych úloh, ktoré už nie sú nutne zoradené podľa obtiažnosti. Prvá úloha je väčšinou o niečo štandardnejšia, zatiaľ čo druhá je o niečo kreatívnejšia alebo si vyžaduje vymyslenie vlastného postupu merania (viď. napr. \href{https://eupho.ee/wp-content/uploads/2025/06/EuPhO_2025_experiment.pdf}{EuPhO 2025 E2} alebo \href{https://eupho.ee/wp-content/uploads/2023/06/EuPhO_2023_expreiment.pdf}{EuPhO 2023 E2}).
 
 Posledným špecifikom EuPhO je tiež to, že si sami moderujete vlastné riešenia pred opravovateľmi. Ak sa moderácií obávate, môžeme vám povedať, že to je prinajmenšom skutočne zaujímavá skúsenosť. Pred moderáciami je vždy dobré prejsť si vzorové riešenia a tiež vlastné riešenia (k obom by ste v čase moderácií už mali mať prístup), spočítať si váš odhadovaný počet bodov za jednotlivé časti a prípadne si poznačiť body, o ktorých by sa podľa vás dalo ešte diskutovať. K opravovateľom sa potom hodí neprísť s tým, že si idete vyhádať všetky body, ktoré vám nedali, a na ktoré si myslíte, že máte nárok, ale skôr sa s nimi pokojne porozprávať o danej úlohe a o vašom postupe riešenia. Častokrát k vám môžu byť o niečo zhovievavejší, keď uvidia, že váš postup bol skutočne dobre zamýšľaný, a že pred nimi nechcete len presadzovať vlastnú pravdu. Takisto sa oplatí komunikovať s ostatnými členmi delegácie, nakoľko vám môžu povedať nejaké trefné odporúčania, na ktoré by ste pri vlastnej moderácii s daným opravovateľom nemuseli prísť.
 
-\subsubsection{IPhO}
+\subsubsection{IPhO}\label{diamant-ipho}
 
 Zamerajme sa teraz na IPhO, kde je forma úloh výrazne odlišná od tej na EuPhO. Asi najzjavnejším rozdielom je dĺžka samotných zadaní. Na EuPhO sa zadania všetkých teoretických úloh spravidla vojdú na jednu stranu a zadania experimentálnych úloh sú na zopár stranách. Na IPhO to je presne naopak -- zadanie jednej úlohy má priemerne okolo 5 strán. Úlohy tak sú rozdrobené na oveľa menšie časti a na oveľa viac podúloh než na EuPhO. Zároveň je dôležité vedieť sa rýchlo zorientovať v dlhom texte a vyčítať z neho všetko podstatné pre riešenie daných podúloh.
 
-Toto prirodzene prináša problém s rozvrhnutím času na riešenie jednotlivých podúloh. Je preto potrebné pozorne si sledovať čas a tiež počet bodov za jednotlivé podúlohy. Ak by sme chceli teoretickú časť vyriešiť na 100 \%, mali by sme priemerne získať $0.1$ bodov za minútu. Na základe toho si vieme približne vyhradiť na každú podúlohu približne toľko času, koľko by nám mala priemerne podľa tohto výpočtu trvať podľa autora úlohy. Tento odhad je avšak len orientačný a v realite samozrejme pravdepodobne nevyriešime dané úlohy na 100 \%. To, že o koľko pomalšie počítate oproti výkonu na plný počet bodov, je potrebné zistiť pri príprave na IPhO. Je vhodné si skúsiť simulovať aj súťažné podmienky, teda vyhradiť si na jednu úlohu približne 2 hodiny, po ktorých si danú úlohu opravíte bez ohľadu na to, koľko ste toho ešte nestihli. Naučíte sa tak lepšie pracovať s časom a v prípade, že sa už dlho neviete v riešení úlohy pohnúť, takisto naučili nachádzať \uv{ľahké} body niekde ďalej v zadaní a takpovediac \uv{škrabať} body aj v častiach, ktorými si už nie ste istí.
+Toto prirodzene prináša problém s rozvrhnutím času na riešenie jednotlivých podúloh. Okrem všeobecných zásad z časti \odkaz{sutazny-den}{Súťažný deň} je na IPhO dôležité pozorne sledovať aj počet bodov za jednotlivé podúlohy. Ak by sme chceli teoretickú časť vyriešiť na 100 \%, mali by sme priemerne získať $0.1$ bodov za minútu. Na základe toho si vieme približne vyhradiť na každú podúlohu približne toľko času, koľko by nám mala priemerne podľa tohto výpočtu trvať podľa autora úlohy. Tento odhad je avšak len orientačný a v realite samozrejme pravdepodobne nevyriešime dané úlohy na 100 \%. To, že o koľko pomalšie počítate oproti výkonu na plný počet bodov, je potrebné zistiť pri príprave na IPhO. Je vhodné si skúsiť simulovať aj súťažné podmienky, teda vyhradiť si na jednu úlohu približne 2 hodiny, po ktorých si danú úlohu opravíte bez ohľadu na to, koľko ste toho ešte nestihli. Naučíte sa tak lepšie pracovať s časom a v prípade, že sa už dlho neviete v riešení úlohy pohnúť, takisto naučili nachádzať \uv{ľahké} body niekde ďalej v zadaní a takpovediac \uv{škrabať} body aj v častiach, ktorými si už nie ste istí.
 
 Vzhľadom na veľký počet podúloh sa na IPhO obtiažnosť jednotlivých podúloh väčšinou približne stupňuje. V každej úlohe by ste prinajmenšom mali byť schopný vyriešiť aspoň úvodné podúlohy, ktoré sú naozaj jednoduché. Je potrebné si však uvedomiť, že riešením len takýchto jednoduchých podúloh za malý počet bodov, veľa bodov celkovo nezískate, preto sa netreba báť dlhších podúloh za vyšší počet bodov. Je potrebné ale takisto odhadnúť, či danú podúlohu po nejakom rozumnom čase a nejakých matematických úpravách, a vyjadreniach zo vzťahov viete vyriešiť. Alebo aspoň v nej viete spraviť niektoré zaujímavé pozorovania hodné niekoľkých čiastkových bodov. Hoci sú tieto podúlohy ťažšie, ale ak viete ako na ne, tak vám často nezaberú rádovo viac času než tie jednoduché úlohy. Ak by ste si zaviedli akúsi \uv{časovú hustotu bodov} pre jednotlivé podúlohy, tak ťažšie úlohy majú často vyššiu časovú hustotu bodov. Inými slovami, za rovnaký čas investovaný do riešenia získate viac bodov za predpokladu, že danú podúlohu do veľkej časti vyriešite.
 
@@ -1028,7 +1044,7 @@ Astronomická olympiáda sa skladá z troch hlavných častí.
         
         \item \href{https://www.astronomickaolympiada.sk/ulohy/riesene-priklady-ioaa/}{Predchádzajúce ročníky IOAA} -- je pri nich rovnaký trend ako pri IPhO úlohách (t.j. čím viac do minulosti idete, tým viac sa odlišuje od súčasných úloh). Nachádzajú sa v nich pekné koncepty, s ktorými sa budete stretávať veľmi často pri riešení astrofyziky.
         
-        \item IPhO úlohy z astrofyziky -- dokážu dodať pekný náhľad na princíp fungovania niektorých astronomických javov. Napr. IPhO z roku 2017 malo až dve pekné astroúlohy, T1 zameranú na čiernu hmotu a T3 zameranú na kozmológiu (zhruba od polovice ďalej, to už je ale dosť škaredé), T1 z roku 2025.
+        \item IPhO úlohy z astrofyziky -- dokážu dodať pekný náhľad na princíp fungovania niektorých astronomických javov. Napr. IPhO z roku 2017 malo až dve pekné astroúlohy, \href{https://ipho.olimpicos.net/pdf/IPhO_2017_Q1.pdf}{T1} zameranú na temnú hmotu a \href{https://ipho.olimpicos.net/pdf/IPhO_2017_Q3.pdf}{T3} zameranú na kozmológiu (zhruba od polovice ďalej, to už je ale dosť škaredé). Za pozornosť stojí aj \href{https://ipho.olimpicos.net/pdf/IPhO_2025_Q1.pdf}{T1 z roku 2025}.
 
         \item \href{https://www.aoguide.app/}{AO Guide} -- pekne spísané študijné texty k mnohým oblastiam AO, zároveň v každej časti obsahuje aj nejaké relevantné úlohy, ktoré sú často z predošlých ročníkov IOAA
     \end{enumerate}
