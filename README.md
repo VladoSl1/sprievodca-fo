@@ -1,12 +1,14 @@
 # Sprievodca Fyzikálnou olympiádou
 
-Najnovšiu verziu nájdete [tu](sprievodca_fo.pdf). Na stiahnutie stlačte tlačidlo vyznačené na obrázku nižšie.
+## Stiahnutie sprievodcu
 
-<span class="image main"><img src="tutorial_stiahnutie.png" /></span>
+[**Stiahnuť najnovšie vydanie (PDF)**](https://github.com/VladoSl1/sprievodca-fo/releases/latest/download/sprievodca_fo.pdf)
+
+Kliknutím na odkaz sa PDF stiahne priamo. Prehľad vydaní a zmien nájdete v sekcii [Releases](https://github.com/VladoSl1/sprievodca-fo/releases)
 
 ---
 
-**Sprievodca fyzikálnou olympiádou** je dokument, ktorý sme vytvorili za účelom zjednodušenia prípravy na Fyzikálnu olympiádu. Obsahuje praktické odporúčania týkajúce sa jej riešenia, odporúčané materiály a sylabus. Je rozdelený do niekoľkých úrovní, preto veríme, že si v ňom každý riešiteľ nájde niečo, čo mu pomôže sa posunúť ďalej. 
+**Sprievodca fyzikálnou olympiádou** je dokument, ktorý sme vytvorili za účelom zjednodušenia prípravy na Fyzikálnu olympiádu. Obsahuje praktické odporúčania týkajúce sa jej riešenia, odporúčané materiály a sylabus. Je rozdelený do niekoľkých úrovní, preto veríme, že si v ňom každý riešiteľ nájde niečo, čo mu pomôže sa posunúť ďalej.
 
 Dokument obsahuje veľmi veľa odkazov, ktoré sú zvýraznené v obdĺžnikoch. Odporúčame preto, aby ste si skontrolovali, či vám ich zobrazuje správne (napr. internetové prehliadače ich nezvyknú zobrazovať, naopak Adobe Acrobat funguje).
 

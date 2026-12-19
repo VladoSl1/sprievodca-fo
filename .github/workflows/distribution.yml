@@ -1,0 +1,99 @@
+name: Sprievodca FO – kompilácia a distribúcia
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Novší commit zruší rozpracovanú kompiláciu tej istej vetvy.
+# Vydania (tagy) a pull requesty majú vlastné skupiny.
+concurrency:
+  group: distribution-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Kompilácia PDF
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Inštalácia LaTeXu
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk texlive-latex-extra texlive-lang-czechslovak \
+            texlive-fonts-recommended cm-super
+
+      - name: Kompilácia dokumentu
+        run: bash scripts/build-pdf.sh
+
+      - name: Uloženie PDF na kontrolu
+        uses: actions/upload-artifact@v7
+        with:
+          name: sprievodca-fo
+          path: build/sprievodca_fo.pdf
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: true
+
+      - name: Uloženie diagnostiky pri chybe
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: latex-log-${{ github.run_attempt }}
+          path: build/sprievodca_fo.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  release:
+    name: Publikovanie stabilného vydania
+    needs: build
+    if: github.repository == 'VladoSl1/sprievodca-fo' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Stiahnutie skompilovaného PDF
+        uses: actions/download-artifact@v8
+        with:
+          name: sprievodca-fo
+          path: build
+
+      - name: Vytvorenie vydania s PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          # Opakované spustenie nesmie prepísať už vydané PDF.
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            draft="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft')"
+            if [[ "$draft" == 'true' ]]; then
+              echo 'Pre tento tag existuje rozpracované vydanie. Skontrolujte ho ručne.'
+              exit 1
+            fi
+            assets="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
+            if grep -Fxq 'sprievodca_fo.pdf' <<< "$assets"; then
+              echo 'Vydanie už obsahuje PDF; zostáva bez zmeny.'
+              exit 0
+            fi
+            echo 'Vydanie už existuje, ale neobsahuje PDF. Skontrolujte ho ručne.'
+            exit 1
+          fi
+
+          gh release create "$TAG" build/sprievodca_fo.pdf \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "Sprievodca FO $TAG" \
+            --notes-from-tag
