@@ -353,10 +353,7 @@ h2 {
 #outline summary:hover {
   background: var(--hover);
 }
-#outline details:not([open]):has(a[aria-current]) summary {
-  color: var(--accent);
-}
-#outline a[aria-current] {
+#outline [aria-current] {
   background: var(--soft);
   color: var(--accent);
 }

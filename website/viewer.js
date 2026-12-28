@@ -149,13 +149,25 @@ async function start() {
   const sections = [];
   const point = (n) => pages[n - 1].el.offsetTop;
   const clamp = (n) => Math.max(1, Math.min(doc.numPages, Math.round(Number(n)) || current));
+  function visibleSection(link) {
+    // Each collapsed ancestor hides the selection from the level below it.
+    for (let node = link?.parentElement; node && node !== $("outline"); node = node.parentElement) {
+      if (node.hidden && node.classList.contains("nested")) {
+        link = node.previousElementSibling.querySelector("a");
+      } else if (node.tagName === "DETAILS" && !node.open) {
+        link = node.querySelector("summary");
+      }
+    }
+    return link;
+  }
   function update(n) {
     current = n;
     if (document.activeElement !== $("page")) $("page").value = n;
     $("prev").disabled = n === 1;
     $("next").disabled = n === doc.numPages;
     const pos = main.scrollTop + Math.min(width * 0.4, main.clientHeight * 0.35);
-    const selected = sections.findLast((s) => point(s.num) + s.offset * width <= pos)?.link;
+    const section = sections.findLast((s) => point(s.num) + s.offset * width <= pos);
+    const selected = visibleSection(section?.link);
     if (selected !== selectedSection) {
       selectedSection?.removeAttribute("aria-current");
       selected?.setAttribute("aria-current", "location");
@@ -261,18 +273,7 @@ async function start() {
     $("toc").setAttribute("aria-expanded", String(open));
     if (open && narrow.matches) showSearch(false);
     if (!narrow.matches) layout();
-    if (open && selectedSection) {
-      for (
-        let node = selectedSection.parentElement;
-        node && node !== $("outline");
-        node = node.parentElement
-      ) {
-        if (node.hidden && node.classList.contains("nested"))
-          node.previousElementSibling.firstChild.click();
-      }
-      const closedGroup = selectedSection.closest("details:not([open])");
-      (closedGroup || selectedSection).scrollIntoView({ block: "nearest" });
-    }
+    if (open) selectedSection?.scrollIntoView({ block: "nearest" });
   }
   function outlineEntry(title, name, dest, parent, hasChildren, section = "") {
     const branch = document.createElement("div"),
@@ -316,6 +317,7 @@ async function start() {
     button.onclick = () => {
       children.hidden = !children.hidden;
       button.setAttribute("aria-expanded", String(!children.hidden));
+      update(current);
     };
     row.prepend(button);
     branch.append(children);
@@ -587,6 +589,7 @@ async function start() {
   $("outline").append(frontMatter);
   const intro = document.createElement("details");
   intro.open = true;
+  intro.addEventListener("toggle", () => update(current));
   const summary = document.createElement("summary");
   summary.append($("next").querySelector("svg").cloneNode(true), "Úvodné strany");
   intro.append(summary);
