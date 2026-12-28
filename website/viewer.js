@@ -147,7 +147,10 @@ async function start() {
     selectedSection = null,
     saveFrame = 0;
   const sections = [];
+  const topGap = 16;
   const point = (n) => pages[n - 1].el.offsetTop;
+  const readingLine = () => main.scrollTop + Math.min(width * 0.4, main.clientHeight * 0.35);
+  const sectionTop = (s) => point(s.num) + s.offset * width;
   const clamp = (n) => Math.max(1, Math.min(doc.numPages, Math.round(Number(n)) || current));
   function visibleSection(link) {
     // Each collapsed ancestor hides the selection from the level below it.
@@ -165,19 +168,24 @@ async function start() {
     if (document.activeElement !== $("page")) $("page").value = n;
     $("prev").disabled = n === 1;
     $("next").disabled = n === doc.numPages;
-    const pos = main.scrollTop + Math.min(width * 0.4, main.clientHeight * 0.35);
-    const section = sections.findLast((s) => point(s.num) + s.offset * width <= pos);
+    // Prefer the first heading near the top so jumps don't skip short sections.
+    const top = main.scrollTop + topGap - 2; // Allow for scroll rounding.
+    const previous = sections.findLastIndex((s) => sectionTop(s) < top);
+    const next = sections[previous + 1];
+    const section = next && sectionTop(next) <= readingLine() ? next : sections[previous];
     const selected = visibleSection(section?.link);
     if (selected !== selectedSection) {
       selectedSection?.removeAttribute("aria-current");
       selected?.setAttribute("aria-current", "location");
       selectedSection = selected;
+      if (!$("sidebar").hidden) selected?.scrollIntoView({ block: "nearest" });
     }
   }
   function remember() {
     if (!width) return;
-    const num = pages.findLastIndex((p) => p.el.offsetTop <= main.scrollTop + 18) + 1 || 1;
-    save("position", JSON.stringify([num, (main.scrollTop + 16 - point(num)) / width]));
+    const top = main.scrollTop + topGap;
+    const num = pages.findLastIndex((p) => p.el.offsetTop <= top + 2) + 1 || 1;
+    save("position", JSON.stringify([num, (top - point(num)) / width]));
   }
   function savedPosition() {
     try {
@@ -195,19 +203,19 @@ async function start() {
   }
   function go(n, offset = 0) {
     n = clamp(n);
-    main.scrollTo({ top: point(n) + offset * width - 16, left: 0 });
+    main.scrollTo({ top: point(n) + offset * width - topGap, left: 0 });
     update(n);
   }
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   main.onscroll = () => {
-    const focus = main.scrollTop + Math.min(width * 0.4, main.clientHeight * 0.35);
+    const focus = readingLine();
     update(pages.findLastIndex((p) => p.el.offsetTop <= focus) + 1 || 1);
     cancelAnimationFrame(saveFrame);
     saveFrame = requestAnimationFrame(remember);
   };
   window.addEventListener("pagehide", remember);
   function layout(factor = zoom) {
-    const relative = width ? (main.scrollTop + 16 - point(current)) / width : 0;
+    const relative = width ? (main.scrollTop + topGap - point(current)) / width : 0;
     zoom = Math.max(0.6, Math.min(2.5, factor));
     width = Math.floor(Math.min(930, main.clientWidth - 24) * zoom);
     $("fit").textContent = Math.round(zoom * 100) + "%";
