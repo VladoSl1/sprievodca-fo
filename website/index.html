@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sprievodca Fyzikálnou olympiádou</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="row" style="justify-content: flex-start">
+        <button
+          id="toc"
+          title="Obsah"
+          aria-label="Obsah"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2" /></svg>
+        </button>
+        <i></i>
+        <strong>
+          <svg viewBox="0 0 24 24">
+            <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+          </svg>
+          <b>Sprievodca FO</b>
+        </strong>
+        <span id="version" title="{{VERSION_TITLE}}">{{VERSION}}</span>
+      </div>
+      <nav aria-label="Strany a mierka">
+        <button id="prev" title="Predchádzajúca strana">
+          <svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></svg>
+        </button>
+        <input id="page" aria-label="Strana" inputmode="numeric" autocomplete="off" value="1" />
+        /
+        <span id="count">…</span>
+        <button id="next" title="Ďalšia strana">
+          <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
+        </button>
+        <i></i>
+        <button id="minus" title="Oddialiť">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+        </button>
+        <button id="fit" title="Prispôsobiť šírke">100%</button>
+        <button id="plus" title="Priblížiť">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+        </button>
+      </nav>
+      <div class="tools">
+        <button
+          id="find"
+          title="Hľadať v dokumente (⌘F / Ctrl+F)"
+          aria-expanded="false"
+          aria-controls="findbar"
+        >
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.5" cy="10.5" r="6.8" />
+            <path d="m16 16 5 5" />
+          </svg>
+        </button>
+
+        <button id="theme" title="Tmavý režim" aria-pressed="false">
+          <svg id="moon" viewBox="0 0 24 24">
+            <path d="M20.7 14.1A9 9 0 0 1 9.9 3.3 9 9 0 1 0 20.7 14.1Z" /></svg
+          ><svg id="sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4.3" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+            />
+          </svg>
+        </button>
+
+        <a
+          id="download"
+          href="./sprievodca_fo.pdf"
+          download="sprievodca_fo.pdf"
+          title="Stiahnuť PDF"
+          aria-label="Stiahnuť PDF"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+          </svg>
+        </a>
+      </div>
+    </header>
+    <div id="findbar" role="search" hidden>
+      <input
+        id="query"
+        type="search"
+        autocomplete="off"
+        placeholder="Hľadať v dokumente"
+        aria-label="Hľadať v dokumente"
+        spellcheck="false"
+      />
+      <span id="result" role="status"></span>
+      <button id="up" title="Predchádzajúci výskyt (Shift + Enter)">
+        <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" /></svg>
+      </button>
+      <button id="down" title="Ďalší výskyt (Enter)">
+        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      <button id="closeFind" title="Zavrieť vyhľadávanie (Esc)">
+        <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
+      </button>
+    </div>
+    <div id="reader">
+      <div id="shade"></div>
+      <aside id="sidebar" aria-label="Obsah" hidden>
+        <div class="row">
+          <h2>Obsah</h2>
+          <button id="closeToc" title="Zavrieť obsah">
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
+          </button>
+        </div>
+        <div id="outline"></div>
+      </aside>
+      <main aria-label="Sprievodca Fyzikálnou olympiádou" tabindex="0"></main>
+    </div>
+    <div id="status" role="status">Načítavam PDF…</div>
+    <script type="module" src="viewer.js"></script>
+    <!-- PDF_ASSETS -->
+  </body>
+</html>

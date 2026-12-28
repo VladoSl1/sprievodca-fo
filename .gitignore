@@ -1,4 +1,7 @@
+# Kompilácia PDF, závislosti PDF.js a vygenerovaný web
 /build/
+/dist/
+__pycache__/
 
 # Lokálne pomocné súbory LaTeXu
 *.aux
@@ -9,5 +12,3 @@
 *.toc
 *.synctex.gz
 .DS_Store
-
-/dist/
