@@ -234,6 +234,7 @@ async function start() {
       a.rel = "noopener noreferrer";
     },
     getDestinationHash(dest) {
+      if (typeof dest === "number") return "#page=" + dest;
       return "#dest=" + encodeURIComponent(dest);
     },
     goToDestination(dest) {
@@ -269,7 +270,8 @@ async function start() {
         if (node.hidden && node.classList.contains("nested"))
           node.previousElementSibling.firstChild.click();
       }
-      selectedSection.scrollIntoView({ block: "nearest" });
+      const closedGroup = selectedSection.closest("details:not([open])");
+      (closedGroup || selectedSection).scrollIntoView({ block: "nearest" });
     }
   }
   function outlineEntry(title, name, dest, parent, hasChildren, section = "") {
@@ -579,7 +581,25 @@ async function start() {
   window.onhashchange = () => follow().catch(report);
   layout();
   await follow();
-  outlineEntry("Obsah", "toc", { num: 5, offset: 0 }, $("outline"), false);
+  // Keep the unnumbered opening pages separate from the numbered PDF outline.
+  const frontMatter = document.createElement("div");
+  frontMatter.className = "front-matter";
+  $("outline").append(frontMatter);
+  const intro = document.createElement("details");
+  intro.open = true;
+  const summary = document.createElement("summary");
+  summary.append($("next").querySelector("svg").cloneNode(true), "Úvodné strany");
+  intro.append(summary);
+  frontMatter.append(intro);
+  for (const [title, page] of [
+    ["Titulná strana", 1],
+    ["Úvod", 2],
+    ["Predslov", 3],
+    ["O autoroch", 4],
+  ]) {
+    outlineEntry(title, page, { num: page, offset: 0 }, intro, false);
+  }
+  outlineEntry("Obsah", "toc", await resolve("toc"), frontMatter, false);
   await populate(await doc.getOutline(), $("outline"));
   update(current);
 }

@@ -332,6 +332,30 @@ h2 {
   font-weight: 600;
   font-size: 14px;
 }
+#outline .front-matter {
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+#outline summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+#outline summary::-webkit-details-marker {
+  display: none;
+}
+#outline summary:hover {
+  background: var(--hover);
+}
+#outline details:not([open]):has(a[aria-current]) summary {
+  color: var(--accent);
+}
 #outline a[aria-current] {
   background: var(--soft);
   color: var(--accent);
@@ -369,11 +393,13 @@ h2 {
 #outline button:hover {
   background: var(--hover);
 }
-#outline button svg {
+#outline button svg,
+#outline summary svg {
   width: 15px;
   height: 15px;
 }
-#outline button[aria-expanded="true"] svg {
+#outline button[aria-expanded="true"] svg,
+#outline details[open] summary svg {
   transform: rotate(90deg);
 }
 #shade {
