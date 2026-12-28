@@ -2,9 +2,9 @@
 
 ## Stiahnutie sprievodcu
 
-[**Stiahnuť najnovšie vydanie (PDF)**](https://github.com/VladoSl1/sprievodca-fo/releases/latest/download/sprievodca_fo.pdf)
+[**Stiahnuť najnovšiu verziu (PDF)**](https://github.com/VladoSl1/sprievodca-fo/releases/latest/download/sprievodca_fo.pdf)
 
-Kliknutím na odkaz sa PDF stiahne priamo. Prehľad vydaní a zmien nájdete v sekcii [Releases](https://github.com/VladoSl1/sprievodca-fo/releases)
+Kliknutím na odkaz sa PDF stiahne priamo. Prehľad verzií a zmien nájdete v sekcii [Releases](https://github.com/VladoSl1/sprievodca-fo/releases)
 
 ---
 
